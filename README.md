@@ -22,7 +22,7 @@ Tafseel: `docs/BAKERY_GUIDE.md`. License (offline, device-bound, Ed25519 + 7 din
 - Premium parts: `lib/widgets/bakery_premium.dart` (hero, pills, KPI tiles), `premium_header.dart`, logo `hanna_bakery_logo.dart`.
 - Dashboard: hero (aaj ki sale, aaj ke orders, order baqi, quick pills + search), Today's Bake Board, performance KPIs,
   Bakery Control grid. PC par alag wide layout.
-- App icon (HD, series ka "H + nishaan"): `app_icon/` (SVG master + Android / iOS PNG) aur `windows_assets/app_icon.ico`.
+- App icon (HD, series ka andaaz: mulberry + gold ring + gold H + cake): `app_icon/` (SVG master + Android / iOS PNG) aur `windows_assets/app_icon.ico`.
 
 ## Folder structure
 - `lib/` — app (screens, db, sync, backup, services, models, utils, widgets, theme, license, desktop)

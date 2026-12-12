@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Hanna Software Series — Bakery ka HD logo (app icon jaisa): gehra cocoa-plum chokor (radial chamak),
-/// cream "H" ke do sutoon, beech mein 2 manzila mulberry cake, cream frosting aur mom batti.
+/// Hanna Software Series — Bakery ka HD logo (app icon jaisa, series ka andaaz): mulberry background,
+/// patli gold ring, gold "H" ke do sutoon, beech mein cream 2 manzila cake (mulberry frosting + mom batti).
 /// Asal design: app_icon/hanna_bakery_icon.svg (512 x 512) — yahan usi naap se CustomPaint.
 class HannaBakeryLogo extends StatelessWidget {
   const HannaBakeryLogo({super.key, this.size = 64, this.glow = false});
@@ -34,20 +34,21 @@ class HannaBakeryLogo extends StatelessWidget {
 class _LogoPainter extends CustomPainter {
   const _LogoPainter();
 
-  static const _frosting = Color(0xFFFFF3EE);
+  static const _frosting = Color(0xFFB23A76);
 
-  Paint _vgrad(Rect r, Color top, Color bottom) => Paint()
+  Paint _vgrad(Rect r, List<Color> colors, [List<double>? stops]) => Paint()
     ..isAntiAlias = true
-    ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [top, bottom]).createShader(r);
+    ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colors, stops: stops)
+        .createShader(r);
 
-  /// SVG ke `feDropShadow` jaisa halka saya (neeche 6, blur 7).
+  /// SVG ke saye jaisa (neeche 5, blur 6).
   void _shadow(Canvas canvas, RRect r) {
     canvas.drawRRect(
-      r.shift(const Offset(0, 6)),
+      r.shift(const Offset(0, 5)),
       Paint()
         ..isAntiAlias = true
-        ..color = Colors.black.withValues(alpha: 0.45)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7),
+        ..color = Colors.black.withValues(alpha: 0.5)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
     );
   }
 
@@ -57,90 +58,84 @@ class _LogoPainter extends CustomPainter {
     canvas.scale(size.width / 512, size.height / 512);
     const full = Rect.fromLTWH(0, 0, 512, 512);
 
-    // Background: radial cocoa-plum
+    // Background: mulberry radial (Hanna series: har app ka apna rang)
     canvas.drawRect(
       full,
       Paint()
         ..shader = const RadialGradient(
-          center: Alignment(-0.36, -0.56),
-          radius: 0.95,
-          colors: [Color(0xFF5C2A40), Color(0xFF2A141C), Color(0xFF150A0E)],
-          stops: [0, 0.55, 1],
+          center: Alignment(0, -0.24),
+          radius: 0.75,
+          colors: [Color(0xFF8E2C60), Color(0xFF561539), Color(0xFF2E0A1E)],
+          stops: [0, 0.6, 1],
         ).createShader(full),
     );
-    // Cake ke peeche halki berry chamak
-    const glowRect = Rect.fromLTWH(138, 132, 236, 236);
+
+    // Patli gold ring
     canvas.drawCircle(
-      const Offset(256, 250),
-      118,
+      const Offset(256, 256),
+      222,
       Paint()
-        ..shader = RadialGradient(colors: [
-          const Color(0xFFF29AC6).withValues(alpha: 0.38),
-          const Color(0xFFF29AC6).withValues(alpha: 0),
-        ]).createShader(glowRect),
+        ..isAntiAlias = true
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFBE7A6), Color(0xFFE1B45A), Color(0xFFB98632), Color(0xFFF3D58C)],
+          stops: [0, 0.45, 0.75, 1],
+        ).createShader(const Rect.fromLTWH(34, 34, 444, 444)),
     );
 
-    // "H" ke do sutoon
-    final left = RRect.fromRectAndRadius(const Rect.fromLTWH(128, 112, 64, 288), const Radius.circular(32));
-    final right = RRect.fromRectAndRadius(const Rect.fromLTWH(320, 112, 64, 288), const Radius.circular(32));
+    // Gold "H" sutoon
+    final left = RRect.fromRectAndRadius(const Rect.fromLTWH(136, 124, 60, 264), const Radius.circular(30));
+    final right = RRect.fromRectAndRadius(const Rect.fromLTWH(316, 124, 60, 264), const Radius.circular(30));
+    const goldV = [Color(0xFFFCEBB3), Color(0xFFDDAE52), Color(0xFFA9772A)];
     _shadow(canvas, left);
     _shadow(canvas, right);
-    canvas.drawRRect(left, _vgrad(left.outerRect, const Color(0xFFFFFAF6), const Color(0xFFEFD9D4)));
-    canvas.drawRRect(right, _vgrad(right.outerRect, const Color(0xFFFFFAF6), const Color(0xFFEFD9D4)));
+    canvas.drawRRect(left, _vgrad(left.outerRect, goldV, const [0, 0.5, 1]));
+    canvas.drawRRect(right, _vgrad(right.outerRect, goldV, const [0, 0.5, 1]));
 
-    // Cake: upar / neeche wali manzil
-    final top = RRect.fromRectAndRadius(const Rect.fromLTWH(220, 214, 72, 46), const Radius.circular(12));
-    final bottom = RRect.fromRectAndRadius(const Rect.fromLTWH(200, 266, 112, 60), const Radius.circular(14));
-    final candle = RRect.fromRectAndRadius(const Rect.fromLTWH(250, 176, 12, 36), const Radius.circular(6));
+    // Beech mein cake (cream)
+    const cream = [Color(0xFFFFFBF7), Color(0xFFF1DCD3)];
+    final candle = RRect.fromRectAndRadius(const Rect.fromLTWH(250, 182, 12, 32), const Radius.circular(6));
+    final top = RRect.fromRectAndRadius(const Rect.fromLTWH(221, 216, 70, 44), const Radius.circular(11));
+    final bottom = RRect.fromRectAndRadius(const Rect.fromLTWH(204, 266, 104, 58), const Radius.circular(13));
     _shadow(canvas, bottom);
     _shadow(canvas, top);
-
-    // Mom batti (dhaariyon wali)
-    canvas.drawRRect(candle, Paint()..color = const Color(0xFFFFF6F1));
-    final stripe = Paint()..color = const Color(0xFFE58AB8);
-    canvas.drawRect(const Rect.fromLTWH(250, 186, 12, 5), stripe);
-    canvas.drawRect(const Rect.fromLTWH(250, 198, 12, 5), stripe);
-
-    // Lau
+    canvas.drawRRect(candle, _vgrad(candle.outerRect, cream));
     final flame = Path()
-      ..moveTo(256, 140)
-      ..cubicTo(268, 154, 270, 164, 264, 172)
-      ..cubicTo(260, 177, 252, 177, 248, 172)
-      ..cubicTo(242, 164, 244, 154, 256, 140)
+      ..moveTo(256, 148)
+      ..cubicTo(267, 161, 269, 170, 263, 177)
+      ..cubicTo(259, 182, 253, 182, 249, 177)
+      ..cubicTo(243, 170, 245, 161, 256, 148)
       ..close();
-    canvas.drawPath(flame, _vgrad(const Rect.fromLTWH(242, 140, 28, 37), const Color(0xFFFFE9D2), const Color(0xFFFF9B7E)));
+    canvas.drawPath(flame, _vgrad(const Rect.fromLTWH(243, 148, 26, 34), const [Color(0xFFFFF4CF), Color(0xFFF0B24A)]));
+    canvas.drawRRect(top, _vgrad(top.outerRect, cream));
+    canvas.drawRRect(bottom, _vgrad(bottom.outerRect, cream));
 
-    canvas.drawRRect(top, _vgrad(top.outerRect, const Color(0xFFF9BEDA), const Color(0xFFDE77AC)));
-    canvas.drawRRect(bottom, _vgrad(bottom.outerRect, const Color(0xFFF29AC6), const Color(0xFFB8467F)));
-
-    // Cream frosting
-    final cream = Paint()
+    // Mulberry frosting
+    final icing = Paint()
       ..isAntiAlias = true
       ..color = _frosting
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
     canvas.drawPath(
       Path()
-        ..moveTo(222, 228)
-        ..quadraticBezierTo(232, 238, 242, 228)
-        ..quadraticBezierTo(252, 238, 262, 228)
-        ..quadraticBezierTo(272, 238, 282, 228)
-        ..quadraticBezierTo(288, 234, 290, 230),
-      cream..strokeWidth = 6,
+        ..moveTo(223, 229)
+        ..quadraticBezierTo(232, 239, 242, 229)
+        ..quadraticBezierTo(251, 239, 261, 229)
+        ..quadraticBezierTo(270, 239, 280, 229)
+        ..quadraticBezierTo(286, 235, 289, 231),
+      icing..strokeWidth = 6,
     );
     canvas.drawPath(
       Path()
-        ..moveTo(202, 284)
-        ..quadraticBezierTo(214, 296, 228, 284)
-        ..quadraticBezierTo(242, 296, 256, 284)
-        ..quadraticBezierTo(270, 296, 284, 284)
-        ..quadraticBezierTo(298, 296, 310, 284),
-      cream..strokeWidth = 7,
-    );
-    // Halki chamak
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(210, 272, 40, 6), const Radius.circular(3)),
-      Paint()..color = Colors.white.withValues(alpha: 0.28),
+        ..moveTo(206, 283)
+        ..quadraticBezierTo(218, 295, 231, 283)
+        ..quadraticBezierTo(243, 295, 256, 283)
+        ..quadraticBezierTo(269, 295, 282, 283)
+        ..quadraticBezierTo(294, 295, 306, 283),
+      icing..strokeWidth = 7,
     );
     canvas.restore();
   }
