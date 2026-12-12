@@ -322,7 +322,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
                                   ? const SizedBox(
                                       width: 18,
                                       height: 18,
-                                      child: CircularProgressIndicator(strokeWidth: 2, color: ThemeManager.onGold))
+                                      child: CircularProgressIndicator(strokeWidth: 2, color: ThemeManager.onAccent))
                                   : const Icon(Icons.vpn_key),
                               label: Text(Loc.t('ACTIVATE', 'لائسنس لگائیں')),
                             ),

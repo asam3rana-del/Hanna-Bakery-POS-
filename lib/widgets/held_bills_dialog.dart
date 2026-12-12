@@ -92,7 +92,7 @@ Future<HeldBillChoice?> showHeldBillsDialog(BuildContext context, List<HeldBill>
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
                                   decoration: BoxDecoration(color: ThemeManager.palette.teal, borderRadius: BorderRadius.circular(20)),
-                                  child: Text(Loc.t('RECALL', 'ریکال'), style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                                  child: Text(Loc.t('RECALL', 'ریکال'), style: TextStyle(color: ThemeManager.onAccent, fontSize: 12, fontWeight: FontWeight.bold)),
                                 ),
                               ),
                               const SizedBox(width: 10),

@@ -86,6 +86,27 @@ ProductionPlan planProduction(Recipe r, double batches, Map<String, Product> pro
   return ProductionPlan(r.yieldQty * batches, needs);
 }
 
+/// Pure: production ke baad tayyar item ki nayi laagat (PRIMARY unit par) — purane stock ke saath weighted average.
+/// [oldStock] / [produced] SMALLEST unit mein; [factor] = smallest units per primary unit.
+/// Purana stock 0 / minus ho ya purani laagat 0 ho to sirf is batch ki laagat.
+double weightedProductionCost({
+  required double oldStock,
+  required double oldCost,
+  required double produced,
+  required double materialCost,
+  required double factor,
+}) {
+  final f = factor > 0 ? factor : 1.0;
+  final made = produced / f;
+  if (made <= 0) return oldCost;
+  final batch = materialCost / made;
+  final have = oldStock > 0 ? oldStock / f : 0.0;
+  if (have <= 0 || oldCost <= 0) return _round2(batch);
+  return _round2((have * oldCost + materialCost) / (have + made));
+}
+
+double _round2(double v) => (v * 100).roundToDouble() / 100;
+
 /// Recipes + roz ki production. Production: tayyar product ka stock (+), har kache maal ka stock (-),
 /// dono stock ledger (Stock History) mein, aur product stock sync hota hai — ek hi transaction mein.
 class ProductionRepository {
@@ -159,7 +180,10 @@ class ProductionRepository {
   }
 
   /// [batches] banao. [allowShort] = kacha maal kam ho tab bhi (stock minus mein chala jaye).
-  Future<ProductionPlan> produce(Recipe r, double batches, {bool allowShort = false, String note = ''}) async {
+  /// [updateCost] = tayyar item ki laagat (cost) kache maal se khud set karo (weighted average) — taake sale par
+  /// munafa sahi aaye. Kache maal ki laagat 0 ho to cost nahi chhedi jati.
+  Future<ProductionPlan> produce(Recipe r, double batches,
+      {bool allowShort = false, String note = '', bool updateCost = true}) async {
     if (!Session.isAdminOrManager) throw const ProductionException('Production sirf Admin/Manager likh sakta hai');
     if (!batches.isFinite || batches <= 0) throw const ProductionException('Batch ki ginti likhen');
     final db = await _db;
@@ -199,6 +223,19 @@ class ProductionRepository {
       }
       await txn.rawUpdate('UPDATE products SET stock = stock + ?, dirty = 1, updatedAt = ? WHERE barcode = ?',
           [plan.produce, now, r.barcode]);
+      if (updateCost && plan.materialCost > 0) {
+        final cost = weightedProductionCost(
+          oldStock: finished.stock,
+          oldCost: finished.cost,
+          produced: plan.produce,
+          materialCost: plan.materialCost,
+          factor: finished.smallestUnitFactor(),
+        );
+        if (cost > 0 && (cost - finished.cost).abs() > 0.004) {
+          await txn.rawUpdate('UPDATE products SET cost = ?, dirty = 1, updatedAt = ? WHERE barcode = ?', [cost, now, r.barcode]);
+          await SyncQueueHelper.enqueueProduct(txn, r.barcode);
+        }
+      }
       await StockLedger.log(txn,
           barcode: r.barcode,
           type: ProductionMovement.made,

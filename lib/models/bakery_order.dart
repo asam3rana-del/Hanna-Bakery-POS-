@@ -273,3 +273,20 @@ String orderSlipText(BakeryOrder o, {String shopName = '', String shopPhone = ''
 }
 
 String _num(double v) => v == v.roundToDouble() ? v.round().toString() : v.toStringAsFixed(2);
+
+/// Customer ko WhatsApp: "aap ka order tayyar hai" (pure — test ke liye).
+String orderReadyMessage(BakeryOrder o, {String shopName = ''}) {
+  final b = StringBuffer('Assalam o Alaikum ${o.customerName},\n');
+  b.write('Aap ka order ${o.number} (${o.item}');
+  if (o.weight > 0) b.write(', ${_num(o.weight)} ${o.weightUnit}');
+  b.writeln(') tayyar hai.');
+  if (o.homeDelivery) {
+    b.writeln('Hum jald aap ke pate par pohncha denge.');
+  } else {
+    b.writeln('Aap kisi bhi waqt dukaan se le sakte hain.');
+  }
+  if (o.balance > 0) b.writeln('Baqi raqam: Rs ${_num(o.balance)}');
+  b.write('Shukriya!');
+  if (shopName.trim().isNotEmpty) b.write(' — ${shopName.trim()}');
+  return b.toString();
+}

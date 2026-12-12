@@ -514,7 +514,7 @@ class _LoginScreenState extends State<LoginScreen> {
               style: FilledButton.styleFrom(backgroundColor: ThemeManager.palette.navy, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
               onPressed: _busy ? null : _verifyOtp,
               child: _busy
-                  ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                  ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: ThemeManager.onAccent))
                   : Text(Loc.t('VERIFY & LOGIN', 'ویریفائی اور لاگ اِن')),
             ),
           ),

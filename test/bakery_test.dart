@@ -110,6 +110,27 @@ void main() {
       expect(body, contains('Rs 1500'));
     });
 
+    test('weightedProductionCost: average with old stock, batch-only when empty', () {
+      // 10 pcs @ 50 purane + 10 pcs naye (material 700) => (500 + 700) / 20 = 60
+      expect(weightedProductionCost(oldStock: 10, oldCost: 50, produced: 10, materialCost: 700, factor: 1), 60);
+      // stock khali => sirf batch: 700 / 10 = 70
+      expect(weightedProductionCost(oldStock: 0, oldCost: 50, produced: 10, materialCost: 700, factor: 1), 70);
+      // stock minus => batch
+      expect(weightedProductionCost(oldStock: -3, oldCost: 50, produced: 10, materialCost: 700, factor: 1), 70);
+      // 1 kg = 1000 g: 2000 g bana (2 kg), material 1000 => 500 / kg
+      expect(weightedProductionCost(oldStock: 0, oldCost: 0, produced: 2000, materialCost: 1000, factor: 1000), 500);
+      // kuch na bana => purani laagat
+      expect(weightedProductionCost(oldStock: 5, oldCost: 40, produced: 0, materialCost: 100, factor: 1), 40);
+    });
+
+    test('order ready WhatsApp message', () {
+      final m = orderReadyMessage(_order(id: 7, at: now), shopName: 'Hanna Bakers');
+      expect(m, contains('#00007'));
+      expect(m, contains('tayyar hai'));
+      expect(m, contains('Baqi raqam: Rs 2000'));
+      expect(m, endsWith('— Hanna Bakers'));
+    });
+
     test('planProduction: needs, shortages, cost per smallest unit', () {
       const maida = Product(barcode: 'maida', name: 'Maida', unit: 'kg', cost: 120, stock: 3);
       const sugar = Product(barcode: 'sugar', name: 'Sugar', unit: 'kg', cost: 150, stock: 10);
@@ -204,6 +225,9 @@ void main() {
       expect(await stock('cake'), 9);
       expect(await stock('maida'), 8);
       expect(await stock('egg'), 18);
+      // Laagat khud set: purani 0 thi => sirf is batch ki = 540 / 8 = 67.5 per pc
+      final cakeCost = ((await db.query('products', where: "barcode='cake'")).first['cost'] as num).toDouble();
+      expect(cakeCost, closeTo(67.5, 1e-9));
       final log = await db.query('production_log');
       expect(log.single['producedQty'], 8);
       expect(((log.single['materialCost']) as num).toDouble(), closeTo(2 * 120 + 12 * 25, 1e-9));

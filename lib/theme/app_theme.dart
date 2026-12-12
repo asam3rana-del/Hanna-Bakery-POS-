@@ -3,25 +3,25 @@ import 'package:flutter/material.dart';
 import 'theme_manager.dart';
 
 /// Hanna Bakery POS ka executive design system — poori app ek hi jagah se:
-/// espresso (#2A1A12) surfaces + champagne gold (#D4A24C) accent, gol konay, saaf borders, gold buttons,
-/// floating snackbars. (Hanna Fitness wala premium andaaz, bakery ke garam rangon mein.)
+/// dark cocoa (#2A161C) surfaces + mulberry (#A12D6C / dark mode #F08CC0) accent, gol konay, saaf borders,
+/// accent buttons, floating snackbars. (Hanna Fitness wala premium andaaz, bakery ke apne rang mein.)
 ///
 /// Sirf shape / rang / typography — kisi button ya field ki unchai (size) nahi badli,
 /// taa ke purani screens ka layout na toote. Jo screen apna style deti hai wo waise hi rehta hai.
 class AppTheme {
   AppTheme._();
 
-  /// Hanna brand gold (app icon ka barcode).
+  /// Gehre surfaces ka accent (berry-rose) — naam purana.
   static const gold = ThemeManager.gold;
 
   static ThemeData build(AppPalette p, bool dark) {
     final brightness = dark ? Brightness.dark : Brightness.light;
     final primary = dark ? p.teal : p.navyInk;
-    final scheme = ColorScheme.fromSeed(seedColor: ThemeManager.gold, brightness: brightness).copyWith(
+    final scheme = ColorScheme.fromSeed(seedColor: p.teal, brightness: brightness).copyWith(
       primary: primary,
       onPrimary: dark ? ThemeManager.onGold : Colors.white,
       secondary: p.teal,
-      tertiary: gold,
+      tertiary: p.flatAmberFg,
       surface: p.cardWhite,
       onSurface: p.textDark,
       onSurfaceVariant: p.textMuted,
@@ -39,9 +39,9 @@ class AppTheme {
     final r14 = BorderRadius.circular(14);
     final shape12 = RoundedRectangleBorder(borderRadius: r12);
     const btnText = TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0.2);
-    // Gold button + espresso text (Fitness jaisa premium CTA).
+    // Accent button: light = gehra mulberry + safed text, dark = halka berry + gehra text.
     final btnBg = p.teal;
-    const btnFg = ThemeManager.onGold;
+    final btnFg = dark ? ThemeManager.onGold : Colors.white;
 
     final base = ThemeData(
       useMaterial3: true,

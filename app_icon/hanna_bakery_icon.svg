@@ -1,14 +1,59 @@
 <svg width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Hanna Bakery POS icon" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" fill="#2A1A12"/>
-  <rect x="128" y="112" width="64" height="288" rx="32" fill="#F7F0E3"/>
-  <rect x="320" y="112" width="64" height="288" rx="32" fill="#F7F0E3"/>
-  <!-- candle + flame -->
-  <rect x="250" y="176" width="12" height="36" rx="6" fill="#F7F0E3"/>
-  <path d="M256 140 C268 154 270 164 264 172 C260 177 252 177 248 172 C242 164 244 154 256 140 Z" fill="#D4A24C"/>
-  <!-- top tier -->
-  <rect x="220" y="214" width="72" height="46" rx="12" fill="#D4A24C"/>
-  <!-- bottom tier -->
-  <rect x="200" y="266" width="112" height="60" rx="14" fill="#D4A24C"/>
-  <!-- cream drip line -->
-  <path d="M200 286 Q214 298 228 286 Q242 298 256 286 Q270 298 284 286 Q298 298 312 286" fill="none" stroke="#2A1A12" stroke-width="7" stroke-linecap="round"/>
+  <defs>
+    <radialGradient id="bg" cx="0.32" cy="0.22" r="0.95">
+      <stop offset="0" stop-color="#5C2A40"/>
+      <stop offset="0.55" stop-color="#2A141C"/>
+      <stop offset="1" stop-color="#150A0E"/>
+    </radialGradient>
+    <linearGradient id="pillar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFAF6"/>
+      <stop offset="1" stop-color="#EFD9D4"/>
+    </linearGradient>
+    <linearGradient id="tierTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9BEDA"/>
+      <stop offset="1" stop-color="#DE77AC"/>
+    </linearGradient>
+    <linearGradient id="tierBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F29AC6"/>
+      <stop offset="1" stop-color="#B8467F"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE9D2"/>
+      <stop offset="1" stop-color="#FF9B7E"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+      <feOffset dy="6" result="b"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F29AC6" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#F29AC6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- halki chamak cake ke peeche -->
+  <circle cx="256" cy="250" r="118" fill="url(#glow)"/>
+  <g filter="url(#soft)">
+    <rect x="128" y="112" width="64" height="288" rx="32" fill="url(#pillar)"/>
+    <rect x="320" y="112" width="64" height="288" rx="32" fill="url(#pillar)"/>
+  </g>
+  <g filter="url(#soft)">
+    <!-- mom batti -->
+    <rect x="250" y="176" width="12" height="36" rx="6" fill="#FFF6F1"/>
+    <rect x="250" y="186" width="12" height="5" fill="#E58AB8"/>
+    <rect x="250" y="198" width="12" height="5" fill="#E58AB8"/>
+    <!-- lau -->
+    <path d="M256 140 C268 154 270 164 264 172 C260 177 252 177 248 172 C242 164 244 154 256 140 Z" fill="url(#flame)"/>
+    <!-- upar wali manzil -->
+    <rect x="220" y="214" width="72" height="46" rx="12" fill="url(#tierTop)"/>
+    <!-- neeche wali manzil -->
+    <rect x="200" y="266" width="112" height="60" rx="14" fill="url(#tierBot)"/>
+  </g>
+  <!-- cream frosting -->
+  <path d="M222 228 Q232 238 242 228 Q252 238 262 228 Q272 238 282 228 Q288 234 290 230" fill="none" stroke="#FFF3EE" stroke-width="6" stroke-linecap="round"/>
+  <path d="M202 284 Q214 296 228 284 Q242 296 256 284 Q270 296 284 284 Q298 296 310 284" fill="none" stroke="#FFF3EE" stroke-width="7" stroke-linecap="round"/>
+  <!-- halki chamak (highlight) -->
+  <rect x="210" y="272" width="40" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.28"/>
 </svg>

@@ -458,8 +458,8 @@ class _Sidebar extends StatelessWidget {
   final VoidCallback onLogout;
   final VoidCallback onHelp;
 
-  static const _bg = Color(0xFF1E130D); // Hanna Bakery espresso
-  static const _accent = Color(0xFFD4A24C); // champagne gold
+  static const _bg = Color(0xFF1A0E12); // Hanna Bakery dark cocoa
+  static const _accent = Color(0xFFF29AC6); // mulberry-rose
 
   @override
   Widget build(BuildContext context) {
@@ -487,7 +487,7 @@ class _Sidebar extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('HANNA BAKERY',
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: Color(0xFFF7F0E3), fontSize: 15.5, fontWeight: FontWeight.w900, letterSpacing: 2)),
+                          style: TextStyle(color: Color(0xFFF8EFEA), fontSize: 15.5, fontWeight: FontWeight.w900, letterSpacing: 2)),
                       Text('EXECUTIVE POS',
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(color: _accent, fontSize: 9.5, fontWeight: FontWeight.w800, letterSpacing: 2.5)),

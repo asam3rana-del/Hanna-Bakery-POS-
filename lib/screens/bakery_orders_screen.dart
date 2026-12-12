@@ -8,6 +8,7 @@ import '../db/bakery_order_repository.dart';
 import '../db/user_repository.dart';
 import '../services/printer_service.dart';
 import '../services/session.dart';
+import '../services/whatsapp_sender.dart';
 import '../theme/theme_manager.dart';
 import '../utils/loc.dart';
 
@@ -328,8 +329,13 @@ class _BakeryOrdersScreenState extends State<BakeryOrdersScreen> {
                   color: p.flatTealFg),
             if (o.isOpen && o.balance > 0) tile('pay', Icons.payments_outlined, Loc.t('Receive payment', 'رقم وصول کریں')),
             if (o.isOpen) tile('edit', Icons.edit_outlined, Loc.t('Edit order', 'آرڈر میں تبدیلی')),
+            if (o.isOpen)
+              tile('notify', Icons.notifications_active_outlined,
+                  Loc.t('Tell customer "order ready" (WhatsApp)', 'کسٹمر کو بتائیں "آرڈر تیار" (واٹس ایپ)'),
+                  color: p.flatTealFg),
             tile('print', Icons.print_outlined, Loc.t('Print slip', 'پرچی پرنٹ کریں')),
-            tile('share', Icons.share_outlined, Loc.t('Share slip (WhatsApp)', 'پرچی شیئر کریں (واٹس ایپ)')),
+            tile('whatsapp', Icons.chat_outlined, Loc.t('Send slip to customer (WhatsApp)', 'پرچی کسٹمر کو بھیجیں (واٹس ایپ)')),
+            tile('share', Icons.share_outlined, Loc.t('Share slip (other apps)', 'پرچی شیئر کریں (دوسری ایپس)')),
             if (o.phone.isNotEmpty) tile('call', Icons.phone_outlined, Loc.t('Call customer', 'کسٹمر کو کال کریں')),
             if (o.isOpen && Session.isAdminOrManager)
               tile('cancel', Icons.cancel_outlined, Loc.t('Cancel order', 'آرڈر منسوخ کریں'), color: p.red),
@@ -363,6 +369,16 @@ class _BakeryOrdersScreenState extends State<BakeryOrdersScreen> {
           break;
         case 'print':
           await _print(o);
+          return;
+        case 'notify':
+          final shop = (await UserRepository.instance.getSetting('shop_name'))?.trim() ?? '';
+          if (!mounted) return;
+          await sendOnWhatsApp(context, phone: o.phone, text: orderReadyMessage(o, shopName: shop));
+          return;
+        case 'whatsapp':
+          final slip = await _slip(o);
+          if (!mounted) return;
+          await sendOnWhatsApp(context, phone: o.phone, text: slip);
           return;
         case 'share':
           await Share.share(await _slip(o), subject: 'Order ${o.number}');

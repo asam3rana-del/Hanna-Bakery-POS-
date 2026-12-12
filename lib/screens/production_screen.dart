@@ -140,6 +140,7 @@ class _ProductionScreenState extends State<ProductionScreen> {
     final batches = TextEditingController(text: '1');
     final note = TextEditingController();
     var allowShort = false;
+    var updateCost = true;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
@@ -176,6 +177,28 @@ class _ProductionScreenState extends State<ProductionScreen> {
                 const Divider(),
                 Text('${Loc.t('Material cost', 'کچے مال کی لاگت')}: ${_rs(plan.materialCost)}'
                     '${plan.produce > 0 ? '  (${_rs(plan.materialCost / plan.produce)} / ${_unit(r.barcode)})' : ''}'),
+                if (plan.materialCost > 0 && _byCode[r.barcode] != null)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: updateCost,
+                    onChanged: (v) => setD(() => updateCost = v ?? true),
+                    title: Text(Loc.t('Update item cost from recipe', 'ریسپی سے آئٹم کی لاگت اپڈیٹ کریں'),
+                        style: const TextStyle(fontSize: 13)),
+                    subtitle: Text(
+                      () {
+                        final f = _byCode[r.barcode]!;
+                        final c = weightedProductionCost(
+                          oldStock: f.stock,
+                          oldCost: f.cost,
+                          produced: plan.produce,
+                          materialCost: plan.materialCost,
+                          factor: f.smallestUnitFactor(),
+                        );
+                        return '${Loc.t('Cost per', 'لاگت فی')} ${f.unit}: Rs ${_n(f.cost)} → Rs ${_n(c)}';
+                      }(),
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
                 if (plan.anyShort) ...[
                   const SizedBox(height: 8),
                   Text(Loc.t('Some materials are short in stock (red).', 'کچھ کچا مال اسٹاک میں کم ہے (سرخ)۔'),
@@ -208,7 +231,7 @@ class _ProductionScreenState extends State<ProductionScreen> {
     note.dispose();
     if (ok != true) return;
     try {
-      final plan = await _repo.produce(r, b, allowShort: allowShort, note: noteText);
+      final plan = await _repo.produce(r, b, allowShort: allowShort, note: noteText, updateCost: updateCost);
       _toast('${Loc.t('Added to stock', 'اسٹاک میں شامل')}: ${_n(plan.produce)} ${_unit(r.barcode)} ${_name(r.barcode)}');
     } catch (e) {
       _toast(e.toString());

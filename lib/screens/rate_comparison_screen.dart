@@ -209,7 +209,7 @@ class _RateComparisonScreenState extends State<RateComparisonScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
               decoration: BoxDecoration(color: ThemeManager.palette.teal, borderRadius: BorderRadius.circular(30)),
               child: Text('✅  ${Loc.t('Best Rate', 'بہترین ریٹ')}',
-                  style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.bold, color: Colors.white)),
+                  style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.bold, color: ThemeManager.onAccent)),
             ),
         ]),
         Divider(height: 24, color: ThemeManager.palette.border),

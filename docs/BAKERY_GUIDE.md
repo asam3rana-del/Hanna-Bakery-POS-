@@ -7,6 +7,7 @@
 - **Open** tab: LATE / TODAY / TOMORROW / LATER groups. Har order par tap:
   Ready, Receive payment, **Deliver & collect balance**, Edit, Print slip (thermal), Share slip (WhatsApp), Call,
   Cancel (advance wapsi ke saath), Delete (sirf jab koi paisa na liya ho).
+- **WhatsApp:** "Order tayyar hai" paigham (baqi raqam ke saath) aur poori slip seedha customer ke number par.
 - Dashboard par card + badge: late + aaj ke orders, aur baqi wusooli.
 - Notification (Android): subah aaj / late orders, shaam ko kal ke orders ki tayyari.
 - Paisa: advance / payment = Cash IN row `Income: Cake Order #00012 ...` → Day Book, Cash & Bank, Reports (Other
@@ -20,6 +21,9 @@
 - **Bake** tab: batch ginti → app dikhati hai kitna kacha maal lagega, kya kam hai (laal), aur laagat (per piece
   bhi). Save = tayyar item ka stock +, kacha maal ka stock − (Stock History: PRODUCTION / USED IN PRODUCTION).
   Kacha maal kam ho to rokti hai; "Bake anyway" se stock minus mein ja sakta hai.
+- **Laagat khud:** "Update item cost from recipe" (default ON) — tayyar item ki cost kache maal ki laagat se set hoti
+  hai (purane stock ke saath weighted average), taake Sale par munafa / Cost Check sahi aaye. Dialog pehle hi
+  purani → nayi cost dikhata hai.
 - **Log** tab: pichle 7 din ki production aur kache maal ki laagat.
 - Pehle Items mein kacha maal (Maida, Cheeni, Anday, Ghee...) aur tayyar items dono bana lein; kacha maal
   Purchase se aata hai.

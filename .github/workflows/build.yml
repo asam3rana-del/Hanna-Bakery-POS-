@@ -123,9 +123,9 @@ jobs:
       # Flutter 3.47 ka `flutter create` dependencies naye patch par upgrade kar deta hai — commit wali lock wapas.
       - run: git checkout -- pubspec.yaml pubspec.lock
 
-      # App icon: Hanna Software Series ka POS icon. AppIcon.appiconset ki har PNG ko usi pixel size wali
+      # App icon: Hanna Software Series ka Bakery icon. AppIcon.appiconset ki har PNG ko usi pixel size wali
       # app_icon/ios/icon_<px>.png se badal do (file naam Flutter template ke hi rehte hain).
-      - name: Set iOS app icon (Hanna POS)
+      - name: Set iOS app icon (Hanna Bakery)
         run: |
           set -e
           SET=ios/Runner/Assets.xcassets/AppIcon.appiconset
@@ -137,7 +137,7 @@ jobs:
           done
           ls -la "$SET"
 
-      # App ka naam (home screen par): Hanna POS.
+      # App ka naam (home screen par): Hanna Bakery.
       - name: Set iOS app name
         run: |
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'Hanna Bakery'" ios/Runner/Info.plist
@@ -257,9 +257,9 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
-      # App icon: Hanna Software Series ka POS icon (app_icon/hanna_pos_icon.svg se bane PNG).
-      # Purane phones: mipmap-*/ic_launcher.png. Android 8+: adaptive icon (navy background + H/barcode foreground).
-      - name: Set Android app icon (Hanna POS)
+      # App icon: Hanna Software Series ka Bakery icon (app_icon/hanna_bakery_icon.svg se bane PNG).
+      # Purane phones: mipmap-*/ic_launcher.png. Android 8+: adaptive icon (cocoa background + H/cake foreground).
+      - name: Set Android app icon (Hanna Bakery)
         run: |
           set -e
           RES=android/app/src/main/res
@@ -301,6 +301,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # GitHub ke naye windows-2022 image mein `unzip` nahi raha; flutter-action Flutter SDK unzip se kholta hai
+      # ("setup.sh: unzip: command not found"). Git for Windows ke saath aane wala unzip PATH par daal do,
+      # na mile to Chocolatey se.
+      - name: Ensure unzip (flutter-action needs it)
+        shell: pwsh
+        run: |
+          if (Get-Command unzip -ErrorAction SilentlyContinue) { 'unzip ok'; exit 0 }
+          $git = 'C:\Program Files\Git\usr\bin'
+          if (Test-Path "$git\unzip.exe") { Add-Content $env:GITHUB_PATH $git; 'unzip from Git'; exit 0 }
+          choco install unzip --no-progress -y
+          if ($LASTEXITCODE -ne 0) { throw 'unzip install failed' }
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -332,13 +344,12 @@ jobs:
           fi
 
       # Windows runner ki tayyari (flutter create ke banaye hue files par):
-      #  1. Window title "Hanna POS", maximized khulti hai (restore = 1280x800).
+      #  1. Window title "Hanna Bakery POS", maximized khulti hai (restore = 1280x800).
       #  2. Ek waqt mein sirf EK app: dusri dafa kholne par purani window aage aa jaye
       #     (do copies ek hi SQLite DB par likhein to hisaab / sync bigar sakta hai).
-      #  3. Hanna POS icon (windows_assets/app_icon.ico = app_icon/hanna_pos_icon.svg).
+      #  3. Hanna Bakery icon (windows_assets/app_icon.ico = app_icon/hanna_bakery_icon.svg).
       #  4. Runner.rc: CompanyName / ProductName. path_provider inhi se AppData folder banata hai:
       #     %APPDATA%\Hanna Solutions\Hanna Bakery POS  (DB + settings). KABHI NA BADLEIN — badla to data "gum" lagega.
-      #     (purana com.example wala folder lib/db/desktop_db_init.dart khud naye mein copy kar deta hai.)
       - name: Windows runner setup (title, single instance, icon, company name)
         shell: pwsh
         run: |
@@ -349,7 +360,7 @@ jobs:
           $c = $c -replace 'Win32Window::Size size\(\d+, \d+\)', 'Win32Window::Size size(1280, 800)'
           $guard = @'
           $1
-            // Hanna POS: sirf ek instance. Dusri dafa kholne par pehli window aage le aao.
+            // Hanna Bakery POS: sirf ek instance. Dusri dafa kholne par pehli window aage le aao.
             HANDLE hanna_single = ::CreateMutexW(nullptr, TRUE, L"Local\\HannaBakeryPOS_SingleInstance");
             if (hanna_single != nullptr && ::GetLastError() == ERROR_ALREADY_EXISTS) {
               HWND existing = ::FindWindowW(L"FLUTTER_RUNNER_WIN32_WINDOW", L"Hanna Bakery POS");

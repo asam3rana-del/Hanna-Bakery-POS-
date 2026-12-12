@@ -335,7 +335,7 @@ class _QuickSaleDialogState extends State<_QuickSaleDialog> {
                       height: 36,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: ThemeManager.palette.teal, shape: BoxShape.circle),
-                      child: const Text('+', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                      child: Text('+', style: TextStyle(color: ThemeManager.onAccent, fontSize: 20, fontWeight: FontWeight.bold)),
                     ),
                   ),
                 ],
