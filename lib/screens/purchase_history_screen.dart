@@ -16,7 +16,6 @@ import '../services/session.dart';
 import '../utils/purchase_month.dart';
 import '../utils/loc.dart';
 import '../widgets/return_qty_dialog.dart';
-import '../widgets/role_guard.dart';
 import 'purchase_screen.dart';
 import '../widgets/permission_guard.dart';
 
@@ -586,9 +585,9 @@ class _PurchaseHistoryBodyState extends State<_PurchaseHistoryBody> with Widgets
                       margin: const EdgeInsets.only(left: 10),
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: pillColor.withOpacity(0.10),
+                        color: pillColor.withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: pillColor.withOpacity(0.35)),
+                        border: Border.all(color: pillColor.withValues(alpha: 0.35)),
                       ),
                       child: Text(duePill ? Loc.t('DUE', 'باقی') : Loc.t('PAID', 'ادا شدہ'),
                           style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.bold, color: pillColor)),

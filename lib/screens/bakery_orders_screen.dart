@@ -159,7 +159,7 @@ class _BakeryOrdersScreenState extends State<BakeryOrdersScreen> {
 
   Widget _chip(String text, Color c) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        decoration: BoxDecoration(color: c.withOpacity(0.12), borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(color: c.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
         child: Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c)),
       );
 
@@ -254,7 +254,7 @@ class _BakeryOrdersScreenState extends State<BakeryOrdersScreen> {
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: color.withOpacity(0.14), borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(8)),
               child: Text(label, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.bold, color: color)),
             ),
           ]),

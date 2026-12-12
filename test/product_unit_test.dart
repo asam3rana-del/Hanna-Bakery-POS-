@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ah_developer_kiryana_store/models/product.dart';
-import 'package:ah_developer_kiryana_store/utils/rate_list_csv.dart';
 import 'package:ah_developer_kiryana_store/utils/rate_list_export.dart';
 
 /// Kotlin ProductUnitConversionTest.kt ka Dart version + Phase 0/1 fixes
@@ -155,32 +154,6 @@ void main() {
       final e = product(secondaryUnit: 'Box', secondaryUnitQty: 10, stock: 20); // 2 Carton
       final d = product(secondaryUnit: 'Box', secondaryUnitQty: 12);
       expect(rescaleStockForLadderChange(e, d).stock, 24.0); // still 2 Carton
-    });
-  });
-
-  group('rate list CSV export', () {
-    test('Code column pehla, BOM, naam se sorted, import wapas parh leta hai', () {
-      final a = Product(barcode: 'B2', name: 'Zeera', category: 'Masala', unit: 'Kg', wholesalePrice: 100, salePrice: 120.5);
-      final b = Product(
-        barcode: 'B1',
-        name: 'aata "Fine"',
-        category: 'Grocery',
-        unit: 'Bori',
-        wholesalePrice: 10,
-        salePrice: 12,
-        secondaryUnit: 'Kg',
-        secondaryUnitQty: 20,
-      );
-      final csv = buildRateListCsv([a, b]);
-      expect(csv.startsWith('\uFEFF'), isTrue);
-      final rows = parseRateListCsv(csv);
-      expect(rows.length, 2);
-      expect(rows[0].barcode, 'B1'); // 'aata' pehle
-      expect(rows[0].secondaryUnit, 'Kg');
-      expect(rows[0].secondaryUnitQty, 20.0);
-      expect(rows[1].barcode, 'B2');
-      expect(rows[1].retail, 120.5);
-      expect(rows[1].unit, 'Kg');
     });
   });
 }

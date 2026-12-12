@@ -574,7 +574,7 @@ class _RentSheetState extends State<_RentSheet> {
           title: Text(Loc.t('Daily Rent', 'روزانہ کرایہ')),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
             DropdownButtonFormField<int>(
-              value: customerId,
+              key: ValueKey<Object?>(customerId), initialValue: customerId,
               isExpanded: true,
               decoration: InputDecoration(labelText: Loc.t('Customer', 'کسٹمر')),
               items: [

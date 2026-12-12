@@ -107,7 +107,7 @@ class _WastageScreenState extends State<WastageScreen> {
               ),
               const SizedBox(height: 10),
               DropdownButtonFormField<String>(
-                value: reason,
+                key: ValueKey<Object?>(reason), initialValue: reason,
                 isExpanded: true,
                 decoration: InputDecoration(labelText: Loc.t('Reason', 'وجہ')),
                 items: [for (final r in WastageReasons.all) DropdownMenuItem(value: r, child: Text(r))],
@@ -194,9 +194,9 @@ class _WastageScreenState extends State<WastageScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: p.red.withOpacity(0.08),
+                    color: p.red.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: p.red.withOpacity(0.3)),
+                    border: Border.all(color: p.red.withValues(alpha: 0.3)),
                   ),
                   child: Row(children: [
                     Icon(Icons.delete_sweep_outlined, color: p.red, size: 30),

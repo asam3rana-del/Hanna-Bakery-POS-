@@ -8,7 +8,6 @@ import '../models/misc_entities.dart';
 import '../models/product.dart';
 import '../models/party.dart' show Customer;
 import '../models/sale.dart';
-import '../services/credit_guard.dart';
 import '../services/credit_override_policy.dart';
 import '../services/session.dart';
 import '../utils/split_payment.dart';
@@ -98,24 +97,6 @@ class SaleCreditLimitException implements Exception {
   @override
   String toString() =>
       '$customerName ki credit limit ${creditLimit.toStringAsFixed(0)} hai, is bill ke baad balance ${projectedBalance.toStringAsFixed(0)} ho jayega';
-}
-
-/// Server-side (cross-device) credit pre-check. No-op unless "Server credit-limit check" is ON and the
-/// device is online; any failure => proceed on the local check (fail-open, see CreditGuard).
-Future<void> _serverCreditCheck({
-  required Customer customer,
-  required double amount,
-  required String reservationId,
-}) async {
-  if (amount <= 0.009) return;
-  final r = await CreditGuard.instance.reserve(
-    customerId: SyncQueueHelper.customerEntityId(customer.toMap()),
-    amount: amount,
-    reservationId: reservationId,
-  );
-  if (r.status == CreditCheckStatus.blocked) {
-    throw SaleCreditLimitException(customer.name, r.creditLimit ?? customer.creditLimit, r.projected ?? 0.0);
-  }
 }
 
 /// Mirrors QuickSaleSaveResult.
@@ -557,15 +538,6 @@ class SaleRepository {
 
     if (overrideCreditLimit && !await CreditOverridePolicy.currentUserMayOverride()) {
       throw ArgumentError('Credit limit se upar ka bill save karne ke liye admin ya manager ki ijazat zaroori hai.');
-    }
-
-    // Cross-device check (opt-in, fail-open). Runs before anything is written; the local transaction check
-    // below still runs afterwards.
-    if (customer != null && customer.creditLimit > 0.0 && !overrideCreditLimit) {
-      var net = due;
-      if (original != null && original.customerId == customer.id) net -= (original.total - original.paid);
-      await _serverCreditCheck(
-          customer: customer, amount: net, reservationId: 'sale:$invoice:${DeviceTag.current}');
     }
 
     await db.transaction((txn) async {
@@ -1341,19 +1313,6 @@ class SaleRepository {
 
     if (overrideCreditLimit && !await CreditOverridePolicy.currentUserMayOverride()) {
       throw ArgumentError('Credit limit se upar ka bill save karne ke liye admin ya manager ki ijazat zaroori hai.');
-    }
-
-    if (isCredit && !overrideCreditLimit) {
-      final cr = await db.query('customers', where: 'LOWER(name) = ?', whereArgs: [name.toLowerCase()], limit: 1);
-      if (cr.isNotEmpty) {
-        final c = Customer.fromMap(cr.first);
-        if (c.creditLimit > 0.0) {
-          await _serverCreditCheck(
-              customer: c,
-              amount: amount,
-              reservationId: 'qs:${DeviceTag.current}:${DateTime.now().microsecondsSinceEpoch}');
-        }
-      }
     }
 
     await db.transaction((txn) async {

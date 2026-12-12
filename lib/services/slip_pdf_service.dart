@@ -19,24 +19,12 @@ import '../utils/slip_pdf_data.dart';
 class SlipPdfService {
   SlipPdfService._();
 
-  static const _teal = PdfColor.fromInt(0xFF0F9B8E);
-  static const _navy = PdfColor.fromInt(0xFF2E3242);
-  static const _gray = PdfColor.fromInt(0xFF8A90A6);
+  static const _teal = PdfColor.fromInt(0xFFA8324F); // Hanna Bakery raspberry (accent patti / headings)
+  static const _navy = PdfColor.fromInt(0xFF3A2218); // cocoa (text / patli lakeer)
   static const _line = PdfColor.fromInt(0xFFEEF0F7);
 
   static pw.Font? _urduFont;
-  static pw.MemoryImage? _logo;
   static String _owner = '';
-  static bool _logoTried = false;
-
-  /// Dukaan ka logo (assets/images/logo.png) — header mein. Na mile to chupchap nahi lagta.
-  static Future<void> _loadLogo() async {
-    if (_logoTried) return;
-    _logoTried = true;
-    try {
-      _logo = pw.MemoryImage((await rootBundle.load('assets/images/logo.png')).buffer.asUint8List());
-    } catch (_) {}
-  }
 
   static Future<pw.Font?> _loadUrduFont() async {
     if (_urduFont != null) return _urduFont;
@@ -52,10 +40,8 @@ class SlipPdfService {
     return null;
   }
 
-  static PdfColor _color(int? argb) => argb == null ? _navy : PdfColor.fromInt(argb);
-
   /// Urdu ho to tasveer, warna aam pw.Text.
-  static pw.Widget _text(String t, {double size = 10, bool bold = false, int argb = 0xFF2E3242, pw.TextAlign? align}) {
+  static pw.Widget _text(String t, {double size = 10, bool bold = false, int argb = 0xFF3A2218, pw.TextAlign? align}) {
     final img = UrduPdf.widget(t, fontSize: size, argb: argb, bold: bold);
     if (img != null) return img;
     return pw.Text(
@@ -66,7 +52,7 @@ class SlipPdfService {
   }
 
   static pw.Widget _kv(SlipKv k) {
-    final argb = k.argb ?? 0xFF2E3242;
+    final argb = k.argb ?? 0xFF3A2218;
     return pw.Padding(
       padding: const pw.EdgeInsets.symmetric(vertical: 2),
       child: pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
@@ -78,7 +64,7 @@ class SlipPdfService {
   }
 
   static pw.Widget _cell(String t, {required bool header, required bool right}) {
-    final child = _text(t, size: 9.5, bold: header, argb: header ? 0xFFFFFFFF : 0xFF2E3242, align: right ? pw.TextAlign.right : pw.TextAlign.left);
+    final child = _text(t, size: 9.5, bold: header, argb: header ? 0xFFFFFFFF : 0xFF3A2218, align: right ? pw.TextAlign.right : pw.TextAlign.left);
     return pw.Padding(
       padding: const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 3),
       child: pw.Align(alignment: right ? pw.Alignment.centerRight : pw.Alignment.centerLeft, child: child),
@@ -92,7 +78,7 @@ class SlipPdfService {
     return [
       pw.SizedBox(height: 10),
       if (b.heading != null && b.heading!.isNotEmpty)
-        pw.Padding(padding: const pw.EdgeInsets.only(bottom: 4), child: _text(b.heading!, size: 11.5, bold: true, argb: 0xFF0F9B8E)),
+        pw.Padding(padding: const pw.EdgeInsets.only(bottom: 4), child: _text(b.heading!, size: 11.5, bold: true, argb: 0xFFA8324F)),
       if (b.hasTable)
         pw.Table(
           columnWidths: {
@@ -119,10 +105,10 @@ class SlipPdfService {
     ];
   }
 
-  static const _gold = PdfColor.fromInt(0xFFC9A24A);
+  static const _gold = PdfColor.fromInt(0xFFE7A9B8); // rose (header ki moti lakeer)
 
   /// Header: dukaan ka naam, malik ka naam, phone (bold, center) + sunehri/navy patli lakeerein.
-  /// Logo header mein NAHI — sirf page ke peeche watermark ke taur par ([_watermark]).
+  /// Header: dukaan ka naam, malik, phone (koi logo / watermark nahi — har dukaan ki apni pehchan).
   static pw.Widget _header(SlipPdfData d) {
     final name = d.shopName.trim();
     final phone = d.shopPhone.trim();
@@ -135,16 +121,6 @@ class SlipPdfService {
       pw.SizedBox(height: 1.2),
       pw.Container(height: 0.6, color: _navy),
     ]);
-  }
-
-  /// Har page ke beech mein logo ka bohat halka watermark — bill "asli / dukaan ka chhapa" lage.
-  static pw.Widget _watermark(pw.Context ctx) {
-    final logo = _logo;
-    if (logo == null) return pw.SizedBox();
-    return pw.FullPage(
-      ignoreMargins: true,
-      child: pw.Center(child: pw.Opacity(opacity: 0.07, child: pw.Image(logo, width: 300, height: 300))),
-    );
   }
 
   /// Supplier ki taraf ki slips par apni payment ki maloomat nahi chhapti.
@@ -170,9 +146,9 @@ class SlipPdfService {
           margin: const pw.EdgeInsets.only(bottom: 8),
           padding: const pw.EdgeInsets.symmetric(vertical: 5),
           decoration: const pw.BoxDecoration(border: pw.Border.symmetric(horizontal: pw.BorderSide(color: _teal, width: 0.8))),
-          child: pw.Center(child: _text(slipPayInfo, size: 12, bold: true, argb: 0xFF0F9B8E)),
+          child: pw.Center(child: _text(slipPayInfo, size: 12, bold: true, argb: 0xFFA8324F)),
         ),
-        if (d.footer.isNotEmpty) pw.Center(child: _text(d.footer, size: 11, bold: true, argb: 0xFF8A90A6)),
+        if (d.footer.isNotEmpty) pw.Center(child: _text(d.footer, size: 11, bold: true, argb: 0xFF8C7A70)),
       ];
 
   /// PDF bytes. RAM kam padne (ya koi bhi masla) par ek baar 2x chhoti Urdu tasveeron ke saath dobara koshish.
@@ -195,7 +171,6 @@ class SlipPdfService {
 
   static Future<Uint8List> _build(List<SlipPdfData> ds) async {
     final urdu = await _loadUrduFont();
-    await _loadLogo();
     try {
       _owner = (await UserRepository.instance.getSetting('shop_owner'))?.trim() ?? '';
     } catch (_) {
@@ -219,7 +194,6 @@ class SlipPdfService {
         pageTheme: pw.PageTheme(
           pageFormat: PdfPageFormat.a5,
           margin: const pw.EdgeInsets.fromLTRB(28, 30, 28, 30),
-          buildBackground: _watermark,
         ),
         maxPages: 80, // bahut zyada page ban rahe hon to RAM khatam hone se pehle saaf error
         build: (ctx) => widgets,

@@ -7,7 +7,6 @@ import 'package:sqflite/sqflite.dart';
 import '../db/app_database.dart';
 import '../db/maintenance_sync.dart';
 import '../models/misc_entities.dart';
-import '../services/staff_auth.dart';
 import '../utils/qty_math.dart';
 import '../utils/loc.dart';
 import 'branch_config_store.dart';
@@ -81,17 +80,6 @@ class SyncApi implements SyncBackend {
       return null;
     }
     final auth = FirebaseAuth.instanceFor(app: app);
-    if (await StaffAuth.isEnabled()) {
-      // Secure mode: kabhi anonymous sign-in nahi. Verified staff session (claims) chahiye.
-      if (!await StaffAuth.hasVerifiedSession()) {
-        connectIssue = Loc.t(
-          'Secure cloud login is ON but this device is not signed in to the cloud — log in again with your password while online.',
-          'سیکیور کلاؤڈ لاگ اِن آن ہے مگر یہ ڈیوائس کلاؤڈ میں سائن اِن نہیں — انٹرنیٹ کے ساتھ پاس ورڈ سے دوبارہ لاگ اِن کریں۔',
-        );
-        return null;
-      }
-      return FirebaseFirestore.instanceFor(app: app);
-    }
     if (auth.currentUser == null) {
       try {
         await auth.signInAnonymously().timeout(const Duration(seconds: 20));
@@ -134,10 +122,6 @@ class SyncApi implements SyncBackend {
   ///  * baaki (`upsert`...) — last-write-wins merge, branchId hamesha maujooda.
   @override
   Future<bool> push(SyncQueueEntry entry) async {
-    // Secure mode + cashier: seedha Firestore likhna band (rules deny); entry server callable se lagti hai.
-    if (await StaffAuth.isEnabled() && await StaffAuth.currentRole() == 'cashier') {
-      return _pushViaServer(entry);
-    }
     final fs = await firestoreFor();
     // Branch/cloud/sign-in nahi mil saka (aksar internet nahi => anonymous sign-in fail): ye is entry ki
     // ghalti nahi — retryCount na barhao, push rok do (pull saaf wajah batayega).
@@ -328,37 +312,6 @@ class SyncApi implements SyncBackend {
     }
   }
 
-  /// Cashier ki entry `pushSyncOp` se (docs/STAFF_AUTH_BACKEND_SETUP.md). Wahi operations jo `push` seedha karta
-  /// hai, magar branch / role / allowed fields server tay karta hai.
-  Future<bool> _pushViaServer(SyncQueueEntry entry) async {
-    final localDb = await openDb();
-    final ref = '${entry.entityType}:${entry.entityId}';
-    try {
-      final inc = isIncrementOp(entry.operation);
-      final payload = entry.operation == 'delete' ? <String, Object?>{} : decodePayload(entry.payloadJson);
-      final seed = (inc || entry.operation == 'set_stock')
-          ? await loadSeedFields(localDb, entityType: entry.entityType, entityId: entry.entityId)
-          : <String, Object?>{};
-      await StaffAuth.pushOp(
-        entityType: entry.entityType,
-        entityId: entry.entityId,
-        operation: entry.operation,
-        payload: payload,
-        opId: inc ? buildOpId(DeviceTag.current, entry.id, entry.createdAt) : null,
-        seedFields: seed,
-      );
-      return true;
-    } on StaffPushException catch (e) {
-      if (e.kind == StaffPushFailure.offline) throw SyncOfflineException(e.message);
-      await logMaintenanceAudit(localDb, username: 'sync', action: 'sync_push_failed', reference: ref, details: e.message);
-      if (e.kind == StaffPushFailure.denied) throw SyncPermissionDeniedException(e.message);
-      throw SyncPushException(e.message);
-    } on FormatException catch (e) {
-      await logMaintenanceAudit(localDb, username: 'sync', action: 'sync_push_failed', reference: ref, details: e.message);
-      throw SyncPushException(e.message);
-    }
-  }
-
   static String _messageOf(Object e) {
     if (e is FirebaseException) return e.message ?? e.code;
     final s = e.toString();
@@ -457,10 +410,9 @@ class SyncApi implements SyncBackend {
   int _cashierCacheAt = 0;
 
   /// Kya ye device cashier hai? (cashier ko rules `users` / suppliers / purchases / payroll padhne nahi dete, to
-  /// pull mein wahan permission-denied ko khali samjho.) Secure mode ON: token ka role. Warna device ka
+  /// pull mein wahan permission-denied ko khali samjho.) Device ka
   /// `branch_members/{uid}.role == 'cashier'` (docs/DEVICE_ROLES_SETUP.md); 10 minute cache (1 extra read).
   Future<bool> _cashierSkipsDenied(FirebaseFirestore fs) async {
-    if (await StaffAuth.isEnabled()) return await StaffAuth.currentRole() == 'cashier';
     final now = nowMs();
     final cached = _cashierCache;
     if (cached != null && now - _cashierCacheAt < 10 * 60 * 1000) return cached;

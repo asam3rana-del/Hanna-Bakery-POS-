@@ -83,7 +83,7 @@ Future<bool> showEditCustomerDialog(BuildContext context, Customer c) async {
                 const SizedBox(height: 10),
                 // Rate-type: sale mein is customer ko chunte hi rate khud isi hisab se lagta hai.
                 DropdownButtonFormField<String>(
-                  value: const ['', 'retail', 'wholesale', 'shopkeeper'].contains(rateType) ? rateType : '',
+                  key: ValueKey<Object?>(const ['', 'retail', 'wholesale', 'shopkeeper'].contains(rateType) ? rateType : ''), initialValue: const ['', 'retail', 'wholesale', 'shopkeeper'].contains(rateType) ? rateType : '',
                   isExpanded: true,
                   decoration: _dlgDeco(Loc.t('Rate Type', 'ریٹ کی قسم')),
                   items: [
@@ -103,7 +103,7 @@ Future<bool> showEditCustomerDialog(BuildContext context, Customer c) async {
                 const SizedBox(height: 10),
                 // Payment ka din: Wasooli Autopilot usi din is customer ko aaj ki list mein upar laata hai.
                 DropdownButtonFormField<String>(
-                  value: paySchedule,
+                  key: ValueKey<Object?>(paySchedule), initialValue: paySchedule,
                   isExpanded: true,
                   decoration: _dlgDeco(Loc.t('Payment day (when they have money)', 'ادائیگی کا دن (جب پیسے ہوں)')),
                   items: [

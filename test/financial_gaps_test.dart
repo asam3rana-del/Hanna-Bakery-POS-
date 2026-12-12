@@ -2,19 +2,15 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sqflite/sqflite.dart' show Database;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:ah_developer_kiryana_store/db/app_database.dart';
-import 'package:ah_developer_kiryana_store/db/payment_repository.dart';
 import 'package:ah_developer_kiryana_store/db/purchase_history_repository.dart';
 import 'package:ah_developer_kiryana_store/db/purchase_repository.dart';
 import 'package:ah_developer_kiryana_store/db/sale_repository.dart';
 import 'package:ah_developer_kiryana_store/db/stock_ledger.dart';
-import 'package:ah_developer_kiryana_store/models/misc_entities.dart';
 import 'package:ah_developer_kiryana_store/models/product.dart';
 import 'package:ah_developer_kiryana_store/services/session.dart';
-import 'package:ah_developer_kiryana_store/utils/split_payment.dart';
 
 /// Financial regression GAP tests (improvement plan P1 #5): sale edit / delete / return-then-delete / double
 /// return, purchase edit / delete. Same setup as test/financial_regression_integration_test.dart.
@@ -53,15 +49,6 @@ void main() {
         'openingBalance': openingBalance,
         'balance': openingBalance,
         'stuckBalance': 0.0,
-        'updatedAt': now,
-        'dirty': 1,
-      });
-
-  Future<int> addSupplier(String name, {double openingBalance = 0}) => db.insert('suppliers', {
-        'name': name,
-        'phone': '',
-        'openingBalance': openingBalance,
-        'balance': openingBalance,
         'updatedAt': now,
         'dirty': 1,
       });

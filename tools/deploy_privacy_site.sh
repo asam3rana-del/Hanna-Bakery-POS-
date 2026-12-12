@@ -15,7 +15,7 @@ cat > public/index.html <<'AHPOS_EOF'
 <style>body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#16233a;background:#f6f8fb}main{max-width:640px;margin:0 auto;padding:40px 20px}a{color:#1f5fbf}</style>
 </head><body><main>
 <h1>Hanna POS</h1>
-<p>Shop point-of-sale and bookkeeping app by <b>Asam Hameed</b> (Hanna Solutions), Ibtisaam Traders, Bhikhi.</p>
+<p>Shop point-of-sale and bookkeeping app by <b>Asam Hameed</b> (Hanna Solutions), Bhikhi, District Sheikhupura.</p>
 <ul>
 <li><a href="privacy.html">Privacy Policy / پرائیویسی پالیسی</a></li>
 <li><a href="privacy.html#english">Delete my data</a> — see section 5</li>
@@ -50,7 +50,7 @@ cat > public/privacy.html <<'AHPOS_EOF'
 <body>
 <main>
 <h1>Hanna POS — Privacy Policy</h1>
-<div class="meta">Developer: <b>Asam Hameed</b> (Hanna Solutions), Ibtisaam Traders, Bhikhi · Last updated: 11 November 2026</div>
+<div class="meta">Developer: <b>Asam Hameed</b> (Hanna Solutions), Bhikhi, District Sheikhupura · Last updated: 11 November 2026</div>
 <div class="lang"><a href="#english">English</a><a href="#urdu">اردو</a></div>
 
 <section id="english">
@@ -113,7 +113,7 @@ so please keep your phone locked and your passwords and backup password private.
 <p>If this policy changes, the new version will be posted on this page with a new date.</p>
 
 <h2>9. Contact</h2>
-<div class="box">Asam Hameed — Hanna Solutions · Ibtisaam Traders, Bhikhi<br>
+<div class="box">Asam Hameed — Hanna Solutions · Bhikhi, District Sheikhupura<br>
 Email: <a href="mailto:hannasolutions1@gmail.com">hannasolutions1@gmail.com</a> · Phone / WhatsApp: <a href="tel:+923006296815">0300-6296815</a></div>
 </section>
 

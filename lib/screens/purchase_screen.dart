@@ -27,7 +27,6 @@ import '../utils/purchase_calc.dart';
 import '../utils/split_payment.dart';
 import '../widgets/autocomplete_options.dart';
 import 'purchase_history_screen.dart';
-import '../widgets/premium_header.dart';
 import '../widgets/premium_widgets.dart';
 import '../widgets/unit_dialog.dart';
 import '../theme/theme_manager.dart';
@@ -755,7 +754,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> with WidgetsBindingObse
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  value: unit,
+                  key: ValueKey<Object?>(unit), initialValue: unit,
                   decoration: InputDecoration(labelText: Loc.t('Unit', 'یونٹ')),
                   items: [for (final u in unitNames) DropdownMenuItem(value: u, child: Text(u))],
                   onChanged: (v) => setD(() {
@@ -808,7 +807,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> with WidgetsBindingObse
                 const SizedBox(height: 8),
                 DropdownButtonFormField<int>(
                   key: ValueKey('sale_$saleDefaultIdx${tiers().length}'),
-                  value: saleDefaultIdx < tiers().length ? saleDefaultIdx : -1,
+                  initialValue: saleDefaultIdx < tiers().length ? saleDefaultIdx : -1,
                   decoration: InputDecoration(labelText: Loc.t('Default unit — Sale', 'ڈیفالٹ یونٹ — سیل')),
                   items: [
                     DropdownMenuItem(value: -1, child: Text(Loc.t('Auto', 'آٹو'))),
@@ -819,7 +818,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> with WidgetsBindingObse
                 const SizedBox(height: 12),
                 DropdownButtonFormField<int>(
                   key: ValueKey('qs_$quickSaleDefaultIdx${tiers().length}'),
-                  value: quickSaleDefaultIdx < tiers().length ? quickSaleDefaultIdx : -1,
+                  initialValue: quickSaleDefaultIdx < tiers().length ? quickSaleDefaultIdx : -1,
                   decoration: InputDecoration(labelText: Loc.t('Default unit — Quick Sale', 'ڈیفالٹ یونٹ — کوئیک سیل')),
                   items: [
                     DropdownMenuItem(value: -1, child: Text(Loc.t('Auto', 'آٹو'))),
@@ -1350,7 +1349,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> with WidgetsBindingObse
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                  color: ThemeManager.palette.teal.withOpacity(0.15), borderRadius: BorderRadius.circular(10)),
+                                  color: ThemeManager.palette.teal.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10)),
                               child: Text(Loc.t('CHEAPEST', 'سب سے سستا'),
                                   style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: ThemeManager.palette.teal)),
                             ),
@@ -1431,7 +1430,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> with WidgetsBindingObse
   static const Color _kBlue = Color(0xFF1450C7);
   static const Color _kGreen = Color(0xFF0E8A52);
 
-  // Kotlin loadFirmName(): saved shop_name, warna "IBTISAAM Kiryana Store".
+  // Saved shop_name, warna "Hanna Bakery".
   String _firmName = 'Hanna Bakery';
 
   Future<void> _loadFirmName() async {
@@ -1452,7 +1451,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> with WidgetsBindingObse
           color: ThemeManager.palette.cardWhite,
           borderRadius: BorderRadius.circular(radius),
           border: Border.all(color: ThemeManager.palette.border),
-          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 8, offset: const Offset(0, 2))],
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8, offset: const Offset(0, 2))],
         ),
         child: child,
       );
@@ -1548,7 +1547,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> with WidgetsBindingObse
       decoration: BoxDecoration(
         color: _kBlue,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(10), bottom: Radius.circular(26)),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.18), blurRadius: 10, offset: const Offset(0, 4))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 10, offset: const Offset(0, 4))],
       ),
       child: Row(
         children: [
@@ -1711,7 +1710,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> with WidgetsBindingObse
               color: ThemeManager.palette.cardWhite,
               borderRadius: BorderRadius.circular(30),
               border: Border.all(color: ThemeManager.palette.border),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 4, offset: const Offset(0, 1))],
+              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 4, offset: const Offset(0, 1))],
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -2323,7 +2322,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> with WidgetsBindingObse
             color: ThemeManager.palette.cardWhite,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: ThemeManager.palette.border),
-            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 6, offset: const Offset(0, 2))],
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 6, offset: const Offset(0, 2))],
           ),
           child: Row(children: [
             Expanded(

@@ -243,9 +243,7 @@ class _SaleScreenState extends State<SaleScreen> with WidgetsBindingObserver {
   }
 
   /// Items khatam: Enter khali item box pe -> Discount.
-  void _focusAfterItems() => _focus(_discountFocus);
-
-  // Kotlin loadFirmName(): saved shop_name, warna "IBTISAAM Kiryana Store".
+  // Saved shop_name, warna "Hanna Bakery".
   String _firmName = 'Hanna Bakery';
 
   Future<void> _loadFirmName() async {
@@ -2006,7 +2004,7 @@ class _SaleScreenState extends State<SaleScreen> with WidgetsBindingObserver {
           color: ThemeManager.palette.cardWhite,
           borderRadius: BorderRadius.circular(radius),
           border: Border.all(color: ThemeManager.palette.border),
-          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 3, offset: const Offset(0, 1))],
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 3, offset: const Offset(0, 1))],
         ),
         child: child,
       );
@@ -2030,7 +2028,7 @@ class _SaleScreenState extends State<SaleScreen> with WidgetsBindingObserver {
       decoration: BoxDecoration(
         color: pal.navy,
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.25), blurRadius: 8, offset: const Offset(0, 3))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 8, offset: const Offset(0, 3))],
       ),
       child: Row(
         children: [
@@ -2681,7 +2679,7 @@ class _SaleScreenState extends State<SaleScreen> with WidgetsBindingObserver {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: beingEdited ? ThemeManager.palette.amber.withOpacity(0.12) : ThemeManager.palette.fieldFill,
+        color: beingEdited ? ThemeManager.palette.amber.withValues(alpha: 0.12) : ThemeManager.palette.fieldFill,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: beingEdited ? ThemeManager.palette.amber : ThemeManager.palette.border),
       ),
@@ -2831,7 +2829,7 @@ class _SaleScreenState extends State<SaleScreen> with WidgetsBindingObserver {
   Widget _buildSaveBar() {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-      decoration: BoxDecoration(color: ThemeManager.palette.cardWhite, boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, -3))]),
+      decoration: BoxDecoration(color: ThemeManager.palette.cardWhite, boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 10, offset: const Offset(0, -3))]),
       child: SafeArea(
         top: false,
         child: SizedBox(

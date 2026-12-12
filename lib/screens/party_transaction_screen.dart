@@ -644,7 +644,7 @@ class _PartyTransactionScreenState extends State<PartyTransactionScreen> {
             : sale.paymentMethod[0].toUpperCase() + sale.paymentMethod.substring(1),
       );
       final before = await PartyRepository.instance
-          .balanceBeforeBill(isCustomer: true, partyId: widget.partyId!, billRef: sale.invoice, billDate: date);
+          .balanceBeforeBill(isCustomer: true, partyId: widget.partyId, billRef: sale.invoice, billDate: date);
       final net = before + doc.balance;
       if (!mounted) return true;
       await _sendSlip(
@@ -664,7 +664,7 @@ class _PartyTransactionScreenState extends State<PartyTransactionScreen> {
     final due = e.status == 'returned' ? 0.0 : (e.amount - paid).clamp(0, double.infinity).toDouble();
     final shop = await loadShopHeader();
     // Customer ki sale: Bill Preview jaisi poori slip (items, Prev / Net Balance, shukriya).
-    if (isSale && widget.isCustomer && widget.partyId != null && e.status != 'returned') {
+    if (isSale && widget.isCustomer && e.status != 'returned') {
       if (await _shareSaleSlip(e, shop)) return;
     }
     final text = slipHeaderBlock(shopName: shop.name, shopPhone: shop.phone) +
@@ -843,7 +843,7 @@ class _PartyTransactionScreenState extends State<PartyTransactionScreen> {
     final color = give ? p.red : p.flatTealFg;
     final amount = st == null ? 0.0 : st.closing.abs();
     final noPhone = _phone.trim().isEmpty;
-    final remindColor = _canRemind ? _actionBlue : p.textMuted.withOpacity(0.6);
+    final remindColor = _canRemind ? _actionBlue : p.textMuted.withValues(alpha: 0.6);
     return Container(
       decoration: _cardDeco(p),
       clipBehavior: Clip.antiAlias,
@@ -875,7 +875,7 @@ class _PartyTransactionScreenState extends State<PartyTransactionScreen> {
               Row(mainAxisSize: MainAxisSize.min, children: [
                 Container(
                   padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(color: color.withOpacity(0.13), shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: color.withValues(alpha: 0.13), shape: BoxShape.circle),
                   child: Icon(give ? Icons.north_east : Icons.south_west, size: 15, color: color),
                 ),
                 const SizedBox(width: 8),
@@ -895,7 +895,7 @@ class _PartyTransactionScreenState extends State<PartyTransactionScreen> {
           ]),
         ),
         Container(
-          color: const Color(0xFFF3F6F8).withOpacity(ThemeManager.isDark.value ? 0.06 : 1),
+          color: const Color(0xFFF3F6F8).withValues(alpha: ThemeManager.isDark.value ? 0.06 : 1),
           child: IntrinsicHeight(
             child: Row(children: [
               Expanded(
@@ -1101,7 +1101,7 @@ class _PartyTransactionScreenState extends State<PartyTransactionScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
             decoration: BoxDecoration(
-              color: active ? _accent : p.border.withOpacity(0.5),
+              color: active ? _accent : p.border.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(24),
             ),
             child: Text(label,

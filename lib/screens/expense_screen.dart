@@ -187,7 +187,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
   BoxDecoration _cardDeco(AppPalette p, double r) => BoxDecoration(
         color: p.cardWhite,
         borderRadius: BorderRadius.circular(r),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 8, offset: const Offset(0, 3))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8, offset: const Offset(0, 3))],
       );
 
   Widget _totalCard(AppPalette p, IconData icon, String label, double value) {
@@ -200,7 +200,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
             Container(
               width: 36,
               height: 36,
-              decoration: BoxDecoration(color: p.red.withOpacity(0.14), shape: BoxShape.circle),
+              decoration: BoxDecoration(color: p.red.withValues(alpha: 0.14), shape: BoxShape.circle),
               child: Icon(icon, size: 18, color: p.red),
             ),
             const SizedBox(width: 8),
@@ -318,7 +318,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: p.red,
               foregroundColor: Colors.white,
-              disabledBackgroundColor: p.red.withOpacity(0.5),
+              disabledBackgroundColor: p.red.withValues(alpha: 0.5),
               disabledForegroundColor: Colors.white70,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -340,7 +340,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
           Container(
             width: 32,
             height: 32,
-            decoration: BoxDecoration(color: p.red.withOpacity(0.14), shape: BoxShape.circle),
+            decoration: BoxDecoration(color: p.red.withValues(alpha: 0.14), shape: BoxShape.circle),
             child: Icon(Icons.receipt_long, size: 15, color: p.red),
           ),
           const SizedBox(width: 12),

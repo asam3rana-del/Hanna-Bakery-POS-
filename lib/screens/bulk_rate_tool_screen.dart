@@ -410,7 +410,7 @@ class _BulkRateToolScreenState extends State<BulkRateToolScreen> {
                 ],
                 _label(Loc.t('CATEGORY', 'کیٹیگری')),
                 DropdownButtonFormField<String?>(
-                  value: _category,
+                  key: ValueKey<Object?>(_category), initialValue: _category,
                   isExpanded: true,
                   decoration: InputDecoration(
                     filled: true,

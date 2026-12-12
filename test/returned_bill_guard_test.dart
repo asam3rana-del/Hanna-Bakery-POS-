@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sqflite/sqflite.dart' show Database;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:ah_developer_kiryana_store/db/app_database.dart';
@@ -10,7 +9,6 @@ import 'package:ah_developer_kiryana_store/db/party_transaction_repository.dart'
 import 'package:ah_developer_kiryana_store/db/sale_repository.dart';
 import 'package:ah_developer_kiryana_store/db/stock_ledger.dart';
 import 'package:ah_developer_kiryana_store/models/product.dart';
-import 'package:ah_developer_kiryana_store/models/sale.dart';
 import 'package:ah_developer_kiryana_store/services/session.dart';
 
 /// Returned sale: stock + customer due returnSale() mein pehle hi ulta ho chuka hota hai.

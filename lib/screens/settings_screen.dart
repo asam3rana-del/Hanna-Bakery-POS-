@@ -7,7 +7,6 @@ import '../desktop/desktop_shell.dart' show showDesktopShortcuts;
 import '../models/misc_entities.dart';
 import '../services/demo_mode.dart';
 import '../services/payment_info.dart';
-import '../services/staff_auth.dart';
 import '../services/app_lock.dart';
 import '../services/biometric.dart';
 import '../services/printer_service.dart';
@@ -320,43 +319,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _newPassword.clear();
     setState(() {});
     _toast(Loc.t('Login updated', 'لاگ اِن اپڈیٹ ہو گیا'));
-    // Secure cloud login ON: cloud password alag hai — purana cloud password server par check hota hai.
-    if (newPass.isNotEmpty && await StaffAuth.isEnabled()) {
-      if (finalName != user.username) {
-        _toast(Loc.t('Cloud username/password not changed (username changed). Ask your admin to update the cloud account.',
-            'کلاؤڈ یوزر نیم/پاس ورڈ نہیں بدلا (یوزر نیم بدلا ہے)۔ ایڈمن سے کلاؤڈ اکاؤنٹ اپڈیٹ کروائیں۔'));
-      } else {
-        final old = await _askCloudPassword();
-        if (old != null && old.isNotEmpty) {
-          final ok = await StaffAuth.changeMyPassword(user.username, old, newPass);
-          _toast(ok
-              ? Loc.t('Cloud password changed', 'کلاؤڈ پاس ورڈ بدل گیا')
-              : Loc.t('Cloud password NOT changed: ${StaffAuth.lastError}', 'کلاؤڈ پاس ورڈ نہیں بدلا: ${StaffAuth.lastError}'));
-        } else {
-          _toast(Loc.t('Cloud password not changed (still the old one)', 'کلاؤڈ پاس ورڈ نہیں بدلا (پرانا ہی ہے)'));
-        }
-      }
-    }
-  }
-
-  Future<String?> _askCloudPassword() async {
-    if (!mounted) return null;
-    final field = TextEditingController();
-    return showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(Loc.t('Change cloud password', 'کلاؤڈ پاس ورڈ بدلیں')),
-        content: TextField(
-          controller: field,
-          obscureText: true,
-          decoration: InputDecoration(hintText: Loc.t('Current cloud password', 'موجودہ کلاؤڈ پاس ورڈ')),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(Loc.t('Skip', 'چھوڑیں'))),
-          FilledButton(onPressed: () => Navigator.pop(ctx, field.text), child: Text(Loc.t('Change', 'بدلیں'))),
-        ],
-      ),
-    );
   }
 
   /// Demo dukaan on / off. Pehle chalti sync ruke, DB band ho, session saaf ho; phir flag badalte hi
@@ -574,27 +536,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         if (admin)
           _card(Loc.t('Login Method', 'لاگ اِن کا طریقہ'), Icons.security, [
+            RadioGroup<String>(
+              groupValue: _loginMethod,
+              onChanged: (v) => _setLoginMethod(v!),
+              child: Column(children: [
             RadioListTile<String>(
-              value: 'password', groupValue: _loginMethod, onChanged: (v) => _setLoginMethod(v!),
+              value: 'password',
               title: Text(Loc.t('Password Only', 'صرف پاس ورڈ')),
             ),
             RadioListTile<String>(
-              value: 'fingerprint', groupValue: _loginMethod, onChanged: (v) => _setLoginMethod(v!),
+              value: 'fingerprint',
               title: Text(Loc.t('Fingerprint Only', 'صرف فنگر پرنٹ')),
             ),
             RadioListTile<String>(
-              value: 'both', groupValue: _loginMethod, onChanged: (v) => _setLoginMethod(v!),
+              value: 'both',
               title: Text(Loc.t('Both (Password + Fingerprint)', 'دونوں (پاس ورڈ + فنگر پرنٹ)')),
             ),
             RadioListTile<String>(
-              value: 'none', groupValue: _loginMethod, onChanged: (v) => _setLoginMethod(v!),
+              value: 'none',
               title: Text(Loc.t('No Password', 'بغیر پاس ورڈ')),
               subtitle: Text(Loc.t('App opens directly once signed in', 'ایک بار لاگ اِن کے بعد ایپ سیدھی کھلے گی')),
             ),
             RadioListTile<String>(
-              value: 'otp', groupValue: _loginMethod, onChanged: (v) => _setLoginMethod(v!),
+              value: 'otp',
               title: Text(Loc.t('OTP (Phone Number)', 'OTP (فون نمبر)')),
               subtitle: Text(Loc.t('Needs Cloud Sync Setup; staff phone in Manage Users', 'Cloud Sync Setup ضروری؛ اسٹاف کا فون Manage Users میں')),
+            ),
+                        ]),
             ),
           ], collapsible: true),
         _card(Loc.t('My Login', 'میرا لاگ اِن'), Icons.person, [
