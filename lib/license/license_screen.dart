@@ -319,7 +319,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
                               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
                               onPressed: _busy ? null : _activate,
                               icon: _busy
-                                  ? const SizedBox(
+                                  ? SizedBox(
                                       width: 18,
                                       height: 18,
                                       child: CircularProgressIndicator(strokeWidth: 2, color: ThemeManager.onAccent))
